@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="5;url=http://httpforever.com/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>正在跳转…</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    .count { font-size: 2rem; margin-top: 20px; }
+  </style>
+  <script>
+    // 可选：在页面显示倒计时
+    let seconds = 5;
+    function update() {
+      document.getElementById('secs').textContent = seconds;
+      if (seconds === 0) {
+        // 作为备份，确保跳转发生
+        window.location.href = 'http://httpforever.com/';
+      } else {
+        seconds--;
+        setTimeout(update, 1000);
+      }
+    }
+    window.addEventListener('load', update);
+  </script>
+</head>
+<body>
+  <h1>页面将在几秒后跳转</h1>
+  <p>如果浏览器没有自动跳转，请点击下面的链接：</p>
+  <p><a href="http://httpforever.com/">前往 http://httpforever.com/</a></p>
+  <div class="count">倒计时：<span id="secs">5</span> 秒</div>
+</body>
+</html>
